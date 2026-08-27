@@ -1,0 +1,90 @@
+{
+  "manifest_version": 3,
+  "minimum_chrome_version": "120",
+  "name": "GMGN 快捷搜索与 X 加速助手",
+  "version": "2.9.58",
+  "description": "GMGN 战壕与推特监控快捷搜索、FOMO 官方直转实时监控与持有人钱包列表、追踪操作着色，以及跨网站快速打开 X/Twitter。",
+  "permissions": [
+    "tabs",
+    "storage",
+    "unlimitedStorage",
+    "notifications",
+    "alarms"
+  ],
+  "host_permissions": [
+    "https://bsc-dataseed.bnbchain.org/*",
+    "https://bsc-dataseed-public.bnbchain.org/*",
+    "https://bsc-dataseed.nariox.org/*",
+    "https://bsc-dataseed.defibit.io/*",
+    "https://bsc-dataseed.ninicoin.io/*",
+    "https://bsc.nodereal.io/*",
+    "https://bsc-rpc.publicnode.com/*",
+    "https://1rpc.io/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://gmgn.ai/*",
+        "https://*.gmgn.ai/*"
+      ],
+      "js": [
+        "twitter-link-main.js",
+        "wallet-source-bridge.js"
+      ],
+      "run_at": "document_start",
+      "world": "MAIN"
+    },
+    {
+      "matches": [
+        "https://gmgn.ai/*",
+        "https://*.gmgn.ai/*"
+      ],
+      "js": [
+        "content.js",
+        "wallet-source.js",
+        "fomo-radar.js",
+        "tracking-actions.js"
+      ],
+      "css": [
+        "content.css",
+        "wallet-source.css",
+        "tracking-actions.css"
+      ],
+      "run_at": "document_start"
+    },
+    {
+      "matches": [
+        "http://*/*",
+        "https://*/*"
+      ],
+      "exclude_matches": [
+        "https://x.com/*",
+        "https://*.x.com/*",
+        "https://twitter.com/*",
+        "https://*.twitter.com/*"
+      ],
+      "js": [
+        "twitter-link.js"
+      ],
+      "run_at": "document_start"
+    },
+    {
+      "matches": [
+        "https://x.com/*",
+        "https://*.x.com/*",
+        "https://twitter.com/*",
+        "https://*.twitter.com/*"
+      ],
+      "js": [
+        "x-insights.js"
+      ],
+      "css": [
+        "x-insights.css"
+      ],
+      "run_at": "document_start"
+    }
+  ]
+}

@@ -1,0 +1,90 @@
+[data-sentry-component="TableItem"][data-gmgn-tracking-action] {
+  --gmgn-action-color: #94a3b8;
+  --gmgn-action-background: #20252d;
+  background-color: var(--gmgn-action-background) !important;
+  background-image: none !important;
+  box-shadow: inset 4px 0 0 var(--gmgn-action-color) !important;
+  transition: background-color 120ms ease, box-shadow 120ms ease;
+}
+
+[data-sentry-component="TableItem"][data-gmgn-tracking-action="build"] {
+  --gmgn-action-color: #38bdf8;
+  --gmgn-action-background: #10283a;
+}
+
+[data-sentry-component="TableItem"][data-gmgn-tracking-action="add"] {
+  --gmgn-action-color: #4ade80;
+  --gmgn-action-background: #112c21;
+}
+
+[data-sentry-component="TableItem"][data-gmgn-tracking-action="reduce"] {
+  --gmgn-action-color: #fbbf24;
+  --gmgn-action-background: #332613;
+}
+
+[data-sentry-component="TableItem"][data-gmgn-tracking-action="clear"] {
+  --gmgn-action-color: #f87171;
+  --gmgn-action-background: #34171b;
+}
+
+[data-sentry-component="TableItem"][data-gmgn-tracking-action="trade-buy"] {
+  --gmgn-action-color: #34d399;
+  --gmgn-action-background: #102a20;
+}
+
+[data-sentry-component="TableItem"][data-gmgn-tracking-action="trade-sell"] {
+  --gmgn-action-color: #fb7185;
+  --gmgn-action-background: #32191f;
+}
+
+[data-sentry-component="TableItem"][data-gmgn-tracking-action="trade"] {
+  --gmgn-action-color: #cbd5e1;
+  --gmgn-action-background: #22272e;
+}
+
+[data-sentry-component="TableItem"][data-gmgn-tracking-action="transfer-in"] {
+  --gmgn-action-color: #a78bfa;
+  --gmgn-action-background: #241a3b;
+}
+
+[data-sentry-component="TableItem"][data-gmgn-tracking-action="transfer-out"] {
+  --gmgn-action-color: #fb7185;
+  --gmgn-action-background: #371c29;
+}
+
+[data-sentry-component="TableItem"][data-gmgn-tracking-action="burn"] {
+  --gmgn-action-color: #94a3b8;
+  --gmgn-action-background: #252a32;
+}
+
+[data-sentry-component="TableItem"][data-gmgn-tracking-action]
+  [data-testid="follow-tracking-row-amount"][data-gmgn-action-label] {
+  position: relative;
+  overflow: visible;
+}
+
+[data-sentry-component="TableItem"][data-gmgn-tracking-action]
+  [data-testid="follow-tracking-row-amount"][data-gmgn-action-label]::before {
+  content: attr(data-gmgn-action-label);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  position: absolute;
+  inset-inline-end: calc(100% + 8px);
+  top: 50%;
+  transform: translateY(-50%);
+  min-width: 38px;
+  height: 20px;
+  margin: 0;
+  padding-inline: 7px;
+  border: 1px solid color-mix(in srgb, var(--gmgn-action-color) 70%, transparent);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--gmgn-action-color) 16%, transparent);
+  color: var(--gmgn-action-color);
+  font: 600 12px/18px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  white-space: nowrap;
+  vertical-align: middle;
+  pointer-events: none;
+  z-index: 1;
+}

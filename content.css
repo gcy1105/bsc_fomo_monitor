@@ -1,0 +1,28 @@
+#gmgn-token-search-toast {
+  position: fixed;
+  z-index: 2147483647;
+  top: 72px;
+  left: 50%;
+  max-width: min(480px, calc(100vw - 32px));
+  padding: 10px 16px;
+  border: 1px solid rgba(65, 231, 167, 0.42);
+  border-radius: 9px;
+  background: rgba(15, 22, 20, 0.96);
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.35);
+  color: #56efb4;
+  font: 500 13px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate(-50%, -8px);
+  transition: opacity 160ms ease, transform 160ms ease;
+}
+
+#gmgn-token-search-toast.gmgn-token-search-toast--visible {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+#gmgn-token-search-toast.gmgn-token-search-toast--error {
+  border-color: rgba(255, 103, 103, 0.45);
+  color: #ff8585;
+}
